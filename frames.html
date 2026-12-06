@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000">
+<video id="v" src="ref.mp4" muted preload="auto" style="display:none"></video>
+<canvas id="c" style="width:100%"></canvas>
+<script>
+const v=document.getElementById('v'),c=document.getElementById('c'),x=c.getContext('2d');
+const q=new URLSearchParams(location.search);const start=+(q.get('s')||0),step=+(q.get('d')||2),n=+(q.get('n')||12),cols=+(q.get("c")||7);
+v.addEventListener('loadedmetadata',async()=>{
+  const w=+(q.get("w")||170),h=Math.round(w*v.videoHeight/v.videoWidth);c.width=w*cols;c.height=h*Math.ceil(n/cols);
+  for(let i=0;i<n;i++){const t=start+i*step;if(t>v.duration)break;v.currentTime=t;await new Promise(r=>v.onseeked=r);
+    x.drawImage(v,(i%cols)*w,Math.floor(i/cols)*h,w,h);x.fillStyle='#f00';x.font='16px sans-serif';x.fillText(t.toFixed(1),(i%cols)*w+4,Math.floor(i/cols)*h+18);}
+  document.title='done '+v.duration;
+});
+</script></body></html>

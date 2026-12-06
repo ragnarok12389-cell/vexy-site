@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.jpg">
+<title>Vexy Control · Menos burocracia. Mais matrículas.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070f;--bg2:#0a0f1e;--card:#0f1626;--card2:#131c30;--line:#1f2a42;
+  --tx:#eef2fb;--mu:#8c97b0;--mu2:#5d6884;
+  --blue:#3b82f6;--cyan:#22b8f0;--green:#22c55e;--orange:#f59e0b;--red:#f87171;
+  --grad:linear-gradient(90deg,#3b82f6,#22b8f0);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 50% at 50% 0%,rgba(37,99,235,.18),transparent 70%);pointer-events:none;z-index:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);font-weight:700}
+h1{font-size:clamp(38px,5vw,60px);line-height:1.02;font-weight:900;letter-spacing:-.03em}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.025em}
+.lead{color:var(--mu);font-size:18px;max-width:520px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px}
+.pill{font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.p-wait{background:rgba(245,158,11,.12);color:#fbbf24}
+.p-ok{background:rgba(34,197,94,.12);color:#4ade80}
+.p-info{background:rgba(59,130,246,.15);color:#7fb0ff}
+.p-mute{background:#1a2338;color:var(--mu)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:700;transition:.2s}
+.btn-green{background:var(--green);color:#03240f;box-shadow:0 10px 40px rgba(34,197,94,.35)}
+.btn-green:hover{transform:translateY(-2px);box-shadow:0 14px 50px rgba(34,197,94,.5)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 10px 40px rgba(59,130,246,.35)}
+.btn-blue:hover{transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--line);color:var(--tx)}
+.btn-ghost:hover{border-color:var(--blue)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+section{padding:110px 0;position:relative}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 56px}
+.sec-head h2{margin:10px 0 14px}
+.sec-head p{color:var(--mu);font-size:17px}
+.hint{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--cyan);font-weight:600}
+.hint .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(34,184,240,.7);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(34,184,240,0)}100%{box-shadow:0 0 0 0 rgba(34,184,240,0)}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,7,15,.7);border-bottom:1px solid rgba(31,42,66,.6)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.12em;font-size:15px}
+.nav-links{display:flex;gap:28px;font-size:14px;color:var(--mu)}
+.nav-links a:hover{color:var(--tx)}
+nav .btn{padding:10px 18px;font-size:14px}
+
+/* hero */
+.hero{padding:80px 0 100px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero h1{margin:16px 0 20px}
+.hero .ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:32px;margin-top:44px}
+.hero-stats b{display:block;font-size:26px;font-weight:800}
+.hero-stats span{font-size:13px;color:var(--mu)}
+
+/* sale demo */
+.demo{padding:22px;position:relative}
+.demo-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.demo-top h4{font-size:15px}
+.demo-top small{color:var(--mu);font-size:12px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.field{background:#0a1020;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.field label{display:block;font-size:10px;color:var(--mu2);text-transform:uppercase;letter-spacing:.08em}
+.field input,.field select{width:100%;background:none;border:0;color:var(--tx);font:inherit;font-size:14px;font-weight:600;outline:none}
+.field select option{background:#0a1020}
+.field.full{grid-column:1/-1}
+.steps{display:flex;flex-direction:column;gap:0;margin-top:6px}
+.step{display:flex;align-items:center;gap:14px;padding:11px 4px;position:relative}
+.step:not(:last-child)::after{content:"";position:absolute;left:23px;top:46px;width:2px;height:calc(100% - 34px);background:var(--line);transition:.4s}
+.step.done:not(:last-child)::after{background:var(--blue)}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#18213a;color:var(--mu);flex-shrink:0;position:relative;transition:.4s}
+.step.done .ic,.step.run .ic{background:var(--blue);color:#fff;box-shadow:0 0 24px rgba(59,130,246,.5)}
+.step.run .ic{animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.step.done .ic::after{content:"✓";position:absolute;right:-4px;bottom:-4px;width:16px;height:16px;border-radius:50%;background:var(--green);color:#03240f;font-size:10px;font-weight:900;display:grid;place-items:center;border:2px solid var(--card)}
+.step .t{flex:1;min-width:0}
+.step .t b{display:block;font-size:14px}
+.step .t span{font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.timer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mu)}
+.timer b{color:var(--tx);font-variant-numeric:tabular-nums}
+.cursor{position:absolute;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 6px rgba(255,255,255,.18);pointer-events:none;z-index:5;transition:all .7s cubic-bezier(.6,0,.2,1);opacity:0}
+.cursor.click{transform:scale(.7)}
+.toast{position:absolute;right:-20px;top:-22px;background:#0c2a1a;border:1px solid #1f6b3e;color:#86efac;font-size:12px;font-weight:600;padding:8px 14px;border-radius:12px;opacity:0;transform:translateY(10px);transition:.4s;z-index:6}
+.toast.show{opacity:1;transform:none}
+
+/* problem */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.toggle{display:inline-flex;background:#0c1222;border:1px solid var(--line);border-radius:999px;padding:4px;margin:0 auto 34px}
+.toggle button{padding:10px 22px;border-radius:999px;font-weight:600;font-size:14px;color:var(--mu);transition:.3s}
+.toggle button.on{background:var(--blue);color:#fff}
+.toggle button.on.bad{background:#7f1d1d;color:#fecaca}
+.tasks{padding:22px}
+.task{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border:0}
+.task .ic{width:34px;height:34px;border-radius:10px}
+.task.ok .ic{background:rgba(34,197,94,.15);color:var(--green)}
+.task .t{flex:1}
+.task .t b{font-size:14px;display:block}
+.task .t span{font-size:12px;color:var(--mu)}
+.clock{padding:30px;text-align:center}
+.clock .big{font-size:64px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin:10px 0}
+.clock .big.bad{color:var(--red)}
+.clock p{color:var(--mu)}
+.bar{height:8px;background:#121a2e;border-radius:9px;overflow:hidden;margin-top:18px}
+.bar i{display:block;height:100%;background:var(--grad);width:0;transition:width .5s}
+.lost{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
+.lost div{background:#0a1020;border:1px solid var(--line);border-radius:12px;padding:14px}
+.lost b{font-size:22px;display:block}
+.lost span{font-size:12px;color:var(--mu)}
+
+/* whatsapp */
+.phone{width:100%;max-width:380px;margin:0 auto;border-radius:34px;border:8px solid #1a2236;background:#0b141a;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.wa-top{background:#1f2c34;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.av{width:36px;height:36px;border-radius:50%;background:#2563eb;display:grid;place-items:center;font-weight:700;font-size:13px}
+.wa-top b{font-size:14px;display:block}.wa-top span{font-size:11px;color:#8696a0}
+.wa-body{height:400px;padding:16px 12px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;background:#0b141a radial-gradient(circle at 20% 20%,rgba(255,255,255,.02) 1px,transparent 1px) 0 0/18px 18px}
+.msg{max-width:82%;padding:8px 10px 18px;border-radius:10px;font-size:13px;position:relative;animation:pop .35s ease}
+.msg small{position:absolute;right:8px;bottom:3px;font-size:10px;color:rgba(255,255,255,.5)}
+.msg.out{align-self:flex-end;background:#005c4b;border-top-right-radius:2px}
+.msg.in{align-self:flex-start;background:#1f2c34;border-top-left-radius:2px}
+.msg .lnk{display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.2);padding:8px;border-radius:8px;margin-top:6px}
+.msg .lnk b{font-size:12px;display:block}.msg .lnk span{font-size:11px;color:#7fd3ff}
+.msg .file{display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.2);padding:8px 10px;border-radius:8px;margin-top:4px;font-size:12px}
+.typing{align-self:flex-start;background:#1f2c34;padding:10px 14px;border-radius:10px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#8696a0;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.2}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.docs{padding:22px}
+.doc{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.doc:last-child{border:0}
+.doc .t{flex:1}
+.side-text h2{margin:10px 0 16px}
+.side-text p{color:var(--mu);margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+
+/* certificate */
+.cert-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center}
+.cert{background:#fff;color:#0f172a;border-radius:14px;padding:12px;box-shadow:0 30px 80px rgba(37,99,235,.25);transition:.5s}
+.cert-in{border:2px solid #2563eb;border-radius:8px;padding:30px 30px 24px;text-align:center;position:relative;min-height:300px}
+.cert-in .hd{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:12px;letter-spacing:.06em}
+.cert-in h3{color:#1d4ed8;letter-spacing:.2em;font-size:24px;margin:18px 0 6px}
+.cert-in .nm{font-size:26px;font-weight:800;margin:8px 0;border-bottom:1px solid #cbd5e1;display:inline-block;padding:0 20px 4px;min-width:60%}
+.cert-in p{font-size:13px;color:#334155}
+.seal{position:absolute;right:26px;bottom:22px;width:56px;height:56px;border-radius:50%;background:#2563eb;display:grid;place-items:center;color:#fff;box-shadow:0 6px 20px rgba(37,99,235,.5)}
+.sig{position:absolute;left:30px;bottom:24px;font-size:10px;color:#64748b;border-top:1px solid #94a3b8;padding-top:4px;width:140px;text-align:left}
+.gen{margin-top:16px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.gen .t{flex:1;font-size:13px;font-weight:600}
+.gen .bar{margin-top:8px}
+
+/* ai */
+.ai{max-width:760px;margin:0 auto}
+.ask{display:flex;gap:10px;padding:10px;align-items:center}
+.ask input{flex:1;background:none;border:0;outline:0;color:var(--tx);font:inherit;font-size:15px;padding:8px}
+.spark{width:34px;height:34px;border-radius:10px;background:var(--blue);display:grid;place-items:center;flex-shrink:0}
+.sugs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 22px}
+.sug{font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mu);transition:.2s}
+.sug:hover{border-color:var(--blue);color:var(--tx)}
+.answer{padding:20px;min-height:180px}
+.answer h5{font-size:14px;color:#a5c4ff;margin-bottom:12px;display:flex;gap:8px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu2);text-align:right;padding:6px 0;font-weight:600}
+th:first-child,td:first-child{text-align:left}
+td{padding:11px 0;border-top:1px solid var(--line);text-align:right;animation:pop .4s both}
+.neg{color:var(--red);font-weight:700}
+.pos{color:#4ade80;font-weight:700}
+.tot{display:flex;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-weight:700}
+.caret::after{content:"▍";animation:bl .8s infinite;color:var(--cyan)}
+
+/* savings */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.calc .card{padding:28px}
+.rng{margin-bottom:26px}
+.rng label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;color:var(--mu)}
+.rng label b{color:var(--tx);font-size:16px}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:9px;background:#1a2338;outline:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--blue);cursor:pointer;box-shadow:0 0 20px rgba(59,130,246,.6)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--blue);cursor:pointer}
+.res{text-align:center;display:flex;flex-direction:column;justify-content:center}
+.res .big{font-size:64px;font-weight:900;letter-spacing:-.03em;line-height:1;margin:10px 0}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;text-align:left}
+.res-grid div{background:#0a1020;border:1px solid var(--line);border-radius:12px;padding:14px}
+.res-grid b{font-size:22px;display:block}.res-grid span{font-size:12px;color:var(--mu)}
+
+/* final */
+.final{text-align:center;padding:130px 0 90px}
+.final .shield{margin:0 auto 26px;filter:drop-shadow(0 0 40px rgba(34,184,240,.5))}
+.final h2{font-size:clamp(34px,5vw,56px);letter-spacing:.14em;font-weight:800}
+.final .tag{font-size:22px;font-weight:700;margin:14px 0 34px;line-height:1.3}
+footer{border-top:1px solid var(--line);padding:28px 16px;color:var(--mu2);font-size:13px;text-align:center;position:relative;z-index:1}
+
+@media(max-width:900px){
+  .hero .wrap,.split,.cert-wrap,.calc{grid-template-columns:minmax(0,1fr)}
+  .nav-links{display:none}
+  section{padding:80px 0}
+  .toast{right:0}
+}
+@media(max-width:600px){
+  .wrap{padding:0 16px}
+  nav .wrap{height:60px}
+  .logo{font-size:13px;letter-spacing:.08em}
+  nav .btn{padding:8px 14px;font-size:12px}
+  .hero{padding:44px 0 60px}
+  .hero .wrap{gap:36px}
+  .hero .ctas .btn{flex:1;justify-content:center}
+  .hero-stats{gap:16px;justify-content:space-between}
+  .hero-stats b{font-size:19px}.hero-stats span{font-size:11px}
+  .lead{font-size:16px}
+  section{padding:64px 0}
+  .sec-head{margin-bottom:34px}
+  .demo,.tasks,.docs{padding:16px}
+  .toast{top:-16px;right:8px;left:8px;text-align:center}
+  .form{grid-template-columns:1fr}
+  .toggle button{padding:9px 14px;font-size:13px}
+  .clock{padding:22px}.clock .big{font-size:48px}
+  .lost,.res-grid{gap:8px}.lost b,.res-grid b{font-size:18px}
+  .wa-body{height:340px}
+  .cert-in{padding:22px 14px 70px;min-height:0}
+  .cert-in h3{font-size:19px;letter-spacing:.14em}
+  .cert-in .nm{font-size:20px;min-width:80%;padding:0 6px 4px}
+  .seal{width:44px;height:44px;right:16px;bottom:14px}
+  .sig{left:16px;bottom:18px;width:110px}
+  .sugs{flex-direction:column;align-items:stretch}.sug{text-align:left}
+  .ask{flex-wrap:wrap}.ask input{min-width:0}
+  .ask .btn{width:100%;justify-content:center}
+  .answer{padding:14px;overflow-x:auto}
+  table{font-size:12px}th{font-size:9px}
+  .calc .card{padding:20px}.res .big{font-size:50px}
+  .final{padding:80px 0 60px}.final h2{letter-spacing:.08em}
+  .final .btn{font-size:15px!important;padding:16px 22px!important}
+}
+.nav-cta{display:flex;gap:8px;align-items:center}@media(max-width:600px){.nav-cta .btn-green{display:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="shield" viewBox="0 0 64 72"><clipPath id="lc"><circle cx="32" cy="36" r="31.2"/></clipPath><image href="logo.jpg" x="0" y="4" width="64" height="64" clip-path="url(#lc)"/></symbol>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><svg width="26" height="30"><use href="#shield"/></svg>VEXY CONTROL</a>
+    <div class="nav-links">
+      <a href="#problema">O problema</a><a href="#documentos">Documentos</a><a href="#certificado">Certificados</a><a href="#ia">IA</a><a href="#economia">Economia</a>
+    </div>
+    <div class="nav-cta"><a href="https://app.vexycontrol.com/login" class="btn btn-ghost">Entrar</a><a href="#agendar" class="btn btn-green">Agendar demonstração</a></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Para escolas técnicas e industriais</span>
+      <h1>Ele fecha a venda<br><span class="g">O sistema faz o resto</span></h1>
+      <p class="lead">Matrícula, contrato, assinatura, caixa e turma num clique só. Seu vendedor para de preencher papel e volta a vender.</p>
+      <div class="ctas">
+        <button class="btn btn-blue" id="heroRun">▶ Fechar uma venda agora</button>
+        <a href="#agendar" class="btn btn-ghost">Falar com a gente</a>
+      </div>
+      <div class="hero-stats">
+        <div><b class="g">5 etapas</b><span>automáticas por venda</span></div>
+        <div><b class="g">segundos</b><span>do fechamento à turma</span></div>
+        <div><b class="g">R$ 400</b><span>economizados por mês</span></div>
+      </div>
+    </div>
+
+    <div class="card demo reveal" id="demo">
+      <div class="toast" id="toast">✓ Matrícula concluída em 8 segundos</div>
+      <div class="cursor" id="cur"></div>
+      <div class="demo-top">
+        <div><h4>Nova venda</h4><small>Vendedor · Carlos M.</small></div>
+        
+      </div>
+      <div class="form">
+        <div class="field full"><label>Aluno</label><input id="fNome" value="Carlos Henrique Souza"></div>
+        <div class="field"><label>Curso</label>
+          <select id="fCurso"><option>Pintura Industrial</option><option>Solda MIG/MAG</option><option>NR-10 Elétrica</option><option>Caldeiraria</option></select></div>
+        <div class="field"><label>Valor · PIX</label><input id="fValor" value="R$ 890,00"></div>
+      </div>
+      <button class="btn btn-blue" id="runBtn" style="width:100%;justify-content:center">Fechar venda</button>
+      <div class="steps" id="steps"></div>
+      <div class="timer"><span>Tempo do vendedor nesta venda</span><b id="tm">0,0 s</b></div>
+    </div>
+  </div>
+</header>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">A rotina do vendedor</span>
+      <h2>Quanto tempo o seu vendedor perde fazendo <span class="g">contrato?</span></h2>
+      <p>Troque a chave e veja a mesma rotina com e sem o Vexy Control.</p>
+    </div>
+    <div style="text-align:center" class="reveal">
+      <div class="toggle"><button id="tgMao" class="on bad">Feito na mão</button><button id="tgVexy">Com Vexy Control</button></div>
+    </div>
+    <div class="split reveal">
+      <div class="card tasks">
+        <div class="demo-top"><div><h4>Tarefas de hoje</h4><small>Vendedor · Carlos M.</small></div><span class="pill p-wait" id="pend">6 pendentes</span></div>
+        <div id="taskList"></div>
+      </div>
+      <div class="card clock">
+        <span class="eyebrow" id="clkLbl">Tempo gasto por matrícula</span>
+        <div class="big bad" id="clk">47 min</div>
+        <p id="clkTxt">Enquanto isso, ele <b style="color:var(--red)">não está vendendo.</b></p>
+        <div class="bar"><i id="clkBar" style="width:100%;background:linear-gradient(90deg,#b91c1c,#f87171)"></i></div>
+        <div class="lost">
+          <div><b id="lh">23 h</b><span>por mês em burocracia</span></div>
+          <div><b id="lv">≈ 14</b><span>vendas que deixaram de acontecer</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCUMENTOS -->
+<section id="documentos">
+  <div class="wrap split" style="align-items:center">
+    <div class="side-text reveal">
+      <span class="eyebrow">Documentação</span>
+      <h2>Pede os documentos de <span class="g">cada aluno</span>, sozinho</h2>
+      <p>O Vexy manda o link pelo WhatsApp, recebe RG, CPF e comprovantes e já anexa tudo à ficha. Ninguém precisa cobrar aluno no privado.</p>
+      <button class="btn btn-green" id="waBtn">Pedir documentos do Carlos</button>
+      <div class="card docs" style="margin-top:26px">
+        <div class="demo-top"><h4>Documentos · Carlos H. Souza</h4><span class="pill p-wait" id="docPill">0 de 3</span></div>
+        <div class="doc" data-d="0"><span>🪪</span><span class="t">RG</span><span class="pill p-mute">Aguardando</span></div>
+        <div class="doc" data-d="1"><span>📄</span><span class="t">CPF</span><span class="pill p-mute">Aguardando</span></div>
+        <div class="doc" data-d="2"><span>🏠</span><span class="t">Comprovante de residência</span><span class="pill p-mute">Aguardando</span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="phone">
+        <div class="wa-top"><div class="av">CH</div><div><b>Carlos Henrique Souza</b><span id="waSt">online</span></div></div>
+        <div class="wa-body" id="wa"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICADO -->
+<section id="certificado">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">No fim do curso</span>
+      <h2>Certificados <span class="g">automáticos</span></h2>
+      <p>Digite um nome e gere. É exatamente o que o sistema faz com a turma inteira quando o curso termina.</p>
+    </div>
+    <div class="cert-wrap reveal">
+      <div class="card" style="padding:26px">
+        <div class="field full" style="margin-bottom:10px"><label>Nome do aluno</label><input id="cNome" value="Carlos Henrique Souza" maxlength="34"></div>
+        <div class="form">
+          <div class="field"><label>Curso</label><select id="cCurso"><option>Pintura Industrial</option><option>Solda MIG/MAG</option><option>NR-10 Elétrica</option><option>Caldeiraria</option></select></div>
+          <div class="field"><label>Carga horária</label><select id="cHoras"><option>40</option><option>60</option><option>80</option><option>120</option></select></div>
+        </div>
+        <button class="btn btn-blue" id="cBtn" style="width:100%;justify-content:center">Gerar certificado</button>
+        <div class="card gen" id="gen" style="opacity:.4">
+          <span>📄</span>
+          <div class="t"><span id="genTxt">Aguardando geração</span><div class="bar"><i id="genBar"></i></div></div>
+          <span id="genOk" style="opacity:0;color:var(--green);font-weight:800">✓</span>
+        </div>
+      </div>
+      <div class="cert" id="cert">
+        <div class="cert-in">
+          <div class="hd"><svg width="20" height="22"><use href="#shield"/></svg>ESCOLA TÉCNICA INDUSTRIAL</div>
+          <h3>CERTIFICADO</h3>
+          <p>Certificamos que</p>
+          <div class="nm" id="cNm">Carlos Henrique Souza</div>
+          <p>concluiu o curso <b id="cCs">Pintura Industrial</b><br>com carga horária de <b id="cHs">40</b> horas, em <span id="cDt"></span>.</p>
+          <div class="sig">Coordenação pedagógica</div>
+          <div class="seal">🏅</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IA -->
+<section id="ia">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Assistente com IA</span>
+      <h2>Quer saber quem está <span class="g">devendo?</span></h2>
+      <p>É só perguntar. A IA consulta o financeiro do sistema e responde na hora.</p>
+    </div>
+    <div class="ai reveal">
+      <form class="card ask" id="askF">
+        <span class="spark">✦</span>
+        <input id="askI" placeholder="Pergunte sobre alunos, turmas ou financeiro…" autocomplete="off">
+        <button class="btn btn-blue" style="padding:10px 18px">Perguntar</button>
+      </form>
+      <div class="sugs">
+        <button class="sug">Quem está devendo na turma de Pintura de novembro?</button>
+        <button class="sug">Quanto entrou no caixa esta semana?</button>
+        <button class="sug">Quais turmas ainda têm vaga?</button>
+      </div>
+      <div class="card answer" id="ans"><p style="color:var(--mu2);text-align:center;padding-top:50px">Clique numa pergunta acima ou escreva a sua.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ECONOMIA -->
+<section id="economia">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Economia</span>
+      <h2>Faça a conta da <span class="g">sua escola</span></h2>
+      <p>Arraste os controles. Só o programa de assinatura de contrato que você deixa de pagar já são R$ 400 por mês.</p>
+    </div>
+    <div class="calc reveal">
+      <div class="card">
+        <div class="rng"><label>Vendedores <b id="vV">3</b></label><input type="range" id="rV" min="1" max="15" value="3"></div>
+        <div class="rng"><label>Matrículas por mês <b id="vM">60</b></label><input type="range" id="rM" min="10" max="400" step="10" value="60"></div>
+        <div class="rng"><label>Minutos de papelada por matrícula <b id="vP">45</b></label><input type="range" id="rP" min="10" max="90" step="5" value="45"></div>
+        <div class="rng" style="margin:0"><label>Ticket médio do curso <b id="vT">R$ 890</b></label><input type="range" id="rT" min="300" max="3000" step="10" value="890"></div>
+      </div>
+      <div class="card res">
+        <span class="eyebrow">Sua escola economiza</span>
+        <div class="big g" id="eco">R$ 400</div>
+        <p style="color:var(--mu)">por mês, só em assinatura de contrato</p>
+        <div class="res-grid">
+          <div><b id="oH">45 h</b><span>devolvidas ao time por mês</span></div>
+          <div><b id="oV">+ 9</b><span>vendas possíveis nesse tempo</span></div>
+          <div style="grid-column:1/-1"><b class="g" id="oR">R$ 8.010</b><span>de faturamento potencial por mês com o tempo recuperado</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final" id="agendar">
+  <div class="wrap reveal">
+    <svg class="shield" width="110" height="124"><use href="#shield"/></svg>
+    <h2>VEXY CONTROL</h2>
+    <p class="tag">Menos burocracia<br><span class="g">Mais matrículas</span></p>
+    <p style="color:var(--mu);margin-bottom:18px">Quer isso na sua escola?</p>
+    <a class="btn btn-green" href="https://wa.me/5522997460151?text=Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Vexy%20Control" target="_blank" rel="noopener" style="font-size:17px;padding:18px 34px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg>
+      Agende uma demonstração</a>
+    <p style="color:var(--mu2);font-size:13px;margin-top:14px">Fale com a gente no WhatsApp</p>
+  </div>
+</section>
+<footer>© 2026 Vexy Control · Dados da demonstração são fictícios.</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const I={
+  user:'<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg>',
+  doc:'<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>',
+  pen:'<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  cash:'<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
+  team:'<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4a3.5 3.5 0 0 1 0 7M22 20c0-2.5-1.5-4.3-4-5"/></svg>',
+  chat:'<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z"/></svg>',
+  id:'<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.6-2 3-2s2.5.5 3 2M15 10h3M15 13h3"/></svg>'
+};
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- HERO: fechar venda ---------- */
+const stepDefs=[
+  {i:I.user,t:'Matrícula',s:()=>`${$('#fNome').value} · ${$('#fCurso').value}`,ok:'Registrada'},
+  {i:I.doc,t:'Contrato gerado',s:()=>`Contrato_${$('#fCurso').value.replace(/\W+/g,'')}_${$('#fNome').value.replace(/\s+/g,'').slice(0,14)}.pdf`,ok:'Pronto'},
+  {i:I.pen,t:'Assinatura digital',s:()=>'Link enviado ao aluno por WhatsApp',ok:'Assinado'},
+  {i:I.cash,t:'Registro no caixa',s:()=>`${$('#fValor').value} · PIX`,ok:'Lançado'},
+  {i:I.team,t:'Inclusão na turma',s:()=>`${$('#fCurso').value} · 18/11 · Noite`,ok:'Incluído'}
+];
+function drawSteps(){
+  $('#steps').innerHTML=stepDefs.map((d,k)=>`<div class="step" id="st${k}"><div class="ic">${d.i}</div><div class="t"><b>${d.t}</b><span>${d.s()}</span></div><span class="pill p-mute">Aguardando</span></div>`).join('');
+}
+drawSteps();
+['#fNome','#fCurso','#fValor'].forEach(s=>$(s).addEventListener('input',()=>{if(!running)drawSteps()}));
+let running=false;
+async function runSale(){
+  if(running)return;running=true;drawSteps();
+  const b=$('#runBtn');b.disabled=true;b.textContent='Processando…';$('#toast').classList.remove('show');
+  const t0=performance.now();const tick=setInterval(()=>$('#tm').textContent=((performance.now()-t0)/1000).toFixed(1).replace('.',',')+' s',100);
+  for(let k=0;k<stepDefs.length;k++){
+    const el=$('#st'+k),p=el.querySelector('.pill');
+    el.classList.add('run');p.className='pill p-info';p.textContent='Processando';
+    await sleep(1100);
+    el.classList.remove('run');el.classList.add('done');p.className='pill p-ok';p.textContent=stepDefs[k].ok;
+  }
+  clearInterval(tick);
+  const secs=((performance.now()-t0)/1000).toFixed(0);
+  $('#toast').textContent=`✓ Matrícula concluída em ${secs} segundos`;$('#toast').classList.add('show');
+  b.disabled=false;b.textContent='Fechar outra venda';running=false;
+}
+$('#runBtn').onclick=runSale;
+$('#heroRun').onclick=async()=>{
+  const demo=$('#demo'),cur=$('#cur'),btn=$('#runBtn');
+  demo.scrollIntoView({behavior:'smooth',block:'center'});
+  await sleep(500);
+  cur.style.opacity=1;cur.style.left='85%';cur.style.top='20%';
+  await sleep(100);
+  cur.style.left=(btn.offsetLeft+btn.offsetWidth/2-11)+'px';cur.style.top=(btn.offsetTop+btn.offsetHeight/2-11)+'px';
+  await sleep(800);cur.classList.add('click');await sleep(180);cur.classList.remove('click');
+  runSale();await sleep(400);cur.style.opacity=0;
+};
+
+/* ---------- PROBLEMA ---------- */
+const tasks=[
+  [I.pen,'Preencher dados do aluno','Ficha · digitação manual','Automático na venda'],
+  [I.cash,'Registrar pagamento no caixa','PIX · R$ 890,00','Lançado sozinho'],
+  [I.team,'Organizar a turma','Pintura Industrial · lista à parte','Aluno já incluído'],
+  [I.doc,'Criar o contrato','Copiar dados para o modelo','Gerado em PDF'],
+  [I.chat,'Enviar contrato para assinar','Aguardando o aluno','Enviado e assinado'],
+  [I.id,'Solicitar documentos','RG, CPF, comprovantes…','Pedido via WhatsApp']
+];
+let vexy=false,tTimer;
+function renderTasks(){
+  $('#taskList').innerHTML=tasks.map(t=>`<div class="task"><div class="ic">${t[0]}</div><div class="t"><b>${t[1]}</b><span>${t[2]}</span></div><span class="pill p-wait">Pendente</span></div>`).join('');
+}
+renderTasks();
+async function setMode(v){
+  if(v===vexy)return;vexy=v;clearTimeout(tTimer);
+  $('#tgMao').className=v?'':'on bad';$('#tgVexy').className=v?'on':'';
+  const rows=$$('#taskList .task');
+  if(!v){renderTasks();$('#pend').className='pill p-wait';$('#pend').textContent='6 pendentes';
+    $('#clk').textContent='47 min';$('#clk').className='big bad';$('#clkLbl').textContent='Tempo gasto por matrícula';
+    $('#clkTxt').innerHTML='Enquanto isso, ele <b style="color:var(--red)">não está vendendo.</b>';
+    $('#clkBar').style.width='100%';$('#clkBar').style.background='linear-gradient(90deg,#b91c1c,#f87171)';
+    $('#lh').textContent='23 h';$('#lh').style.color='';$('#lv').textContent='≈ 14';return;}
+  $('#clkLbl').textContent='Tempo gasto por matrícula';$('#clk').className='big g';
+  $('#clkBar').style.background='';
+  for(let k=0;k<rows.length;k++){
+    if(!vexy)return;
+    await sleep(260);
+    rows[k].classList.add('ok');rows[k].querySelector('span').textContent=tasks[k][3];
+    const p=rows[k].querySelector('.pill');p.className='pill p-ok';p.textContent='Feito';
+    $('#pend').textContent=(5-k)?`${5-k} pendentes`:'Tudo pronto';if(k===5)$('#pend').className='pill p-ok';
+    $('#clk').textContent=Math.max(8,Math.round(47-(47/6)*(k+1)*60/60))+(k===5?' s':' min');
+    $('#clkBar').style.width=(100-(k+1)*16.3)+'%';
+  }
+  $('#clk').textContent='8 s';$('#clkBar').style.width='3%';
+  $('#clkTxt').innerHTML='E ele <b style="color:#4ade80">volta a fazer o que faz de melhor: vender.</b>';
+  $('#lh').textContent='0 h';$('#lh').style.color='#4ade80';$('#lv').textContent='+ 14';
+}
+$('#tgMao').onclick=()=>setMode(false);$('#tgVexy').onclick=()=>setMode(true);
+
+/* ---------- WHATSAPP ---------- */
+const wa=$('#wa');let waDone=false;
+function now(){const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')}
+function addMsg(html,cls){const m=document.createElement('div');m.className='msg '+cls;m.innerHTML=html+`<small>${now()}${cls==='out'?' ✓✓':''}</small>`;wa.appendChild(m);wa.scrollTop=wa.scrollHeight;return m}
+async function typing(ms){const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';wa.appendChild(t);wa.scrollTop=wa.scrollHeight;$('#waSt').textContent='digitando…';await sleep(ms);t.remove();$('#waSt').textContent='online'}
+function markDoc(i){const d=$(`.doc[data-d="${i}"] .pill`);d.className='pill p-ok';d.textContent='Recebido ✓';$('#docPill').textContent=`${i+1} de 3`;if(i===2)$('#docPill').className='pill p-ok'}
+$('#waBtn').onclick=async()=>{
+  if(waDone)return;waDone=true;const b=$('#waBtn');b.disabled=true;b.textContent='Enviando…';
+  addMsg(`Olá, Carlos! Para concluir sua matrícula no curso <b>Pintura Industrial</b>, envie seus documentos pelo link abaixo:<div class="lnk"><svg width="22" height="24"><use href="#shield"/></svg><div><b>Envio de documentos</b><span>vexycontrol.com/docs/8f2k</span></div></div>`,'out');
+  b.textContent='Aguardando o aluno…';
+  await sleep(900);await typing(1400);
+  addMsg('Opa, beleza! Mandando agora 👍','in');
+  const files=['RG_frente_verso.jpg','CPF.pdf','Comprovante_residencia.pdf'];
+  for(let i=0;i<3;i++){await sleep(700);await typing(800);addMsg(`<div class="file">📎 ${files[i]}</div>`,'in');markDoc(i)}
+  await sleep(700);
+  addMsg('Recebemos tudo, Carlos! ✅ Sua matrícula está completa. Até a aula!','out');
+  b.textContent='✓ Documentos anexados à ficha';b.style.background='#14532d';b.style.color='#bbf7d0';
+};
+
+/* ---------- CERTIFICADO ---------- */
+const meses=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const d=new Date();$('#cDt').textContent=`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+function syncCert(){$('#cNm').textContent=$('#cNome').value||'Nome do aluno';$('#cCs').textContent=$('#cCurso').value;$('#cHs').textContent=$('#cHoras').value}
+['#cNome','#cCurso','#cHoras'].forEach(s=>$(s).addEventListener('input',syncCert));
+$('#cBtn').onclick=async()=>{
+  const b=$('#cBtn');b.disabled=true;$('#gen').style.opacity=1;$('#genOk').style.opacity=0;
+  $('#genTxt').textContent='Gerando certificado…';$('#genBar').style.transition='none';$('#genBar').style.width='0';
+  await sleep(50);$('#genBar').style.transition='width 1.6s ease';$('#genBar').style.width='100%';
+  $('#cert').style.transform='scale(.97)';await sleep(1700);$('#cert').style.transform='';
+  $('#genTxt').textContent=`Certificado gerado · ${($('#cNome').value||'aluno').split(' ')[0]}.pdf`;$('#genOk').style.opacity=1;b.disabled=false;b.textContent='Gerar outro';
+};
+
+/* ---------- IA ---------- */
+const answers=[
+  {k:/dev|saldo|pend|inadimpl/i,h:'3 alunos com saldo pendente',cols:['Aluno','Contratado','Pago','Saldo'],rows:[['Bruno Lima','R$ 890','R$ 445','R$ 445'],['Diego Martins','R$ 1.290','R$ 0','R$ 1.290'],['Fernanda Alves','R$ 890','R$ 600','R$ 290']],tot:['Total em aberto · Pintura nov.','R$ 2.025'],cls:'neg'},
+  {k:/caixa|entrou|semana|receb|fatur/i,h:'Entradas desta semana',cols:['Dia','Matrículas','Forma','Valor'],rows:[['Segunda','4','PIX','R$ 3.560'],['Terça','2','Cartão','R$ 2.180'],['Quarta','5','PIX','R$ 4.650'],['Quinta','3','Boleto','R$ 2.670']],tot:['Total na semana','R$ 13.060'],cls:'pos'},
+  {k:/vaga|turma/i,h:'Turmas com vagas abertas',cols:['Turma','Início','Ocupação','Vagas'],rows:[['Solda MIG/MAG · Noite','25/11','14/20','6'],['NR-10 Elétrica · Sáb','30/11','18/25','7'],['Caldeiraria · Manhã','02/12','9/15','6']],tot:['Total de vagas','19'],cls:'pos'}
+];
+async function ask(q){
+  $('#askI').value=q;const a=$('#ans');
+  a.innerHTML='<h5><span class="spark" style="width:22px;height:22px;font-size:11px">✦</span><span class="caret">Consultando o financeiro</span></h5>';
+  await sleep(1100);
+  const r=answers.find(x=>x.k.test(q));
+  if(!r){a.innerHTML=`<h5>✦ Na demonstração eu respondo sobre devedores, caixa e vagas.</h5><p style="color:var(--mu);font-size:14px">No sistema real, a IA responde qualquer pergunta sobre os dados da sua escola. Tente uma das sugestões acima.</p>`;return}
+  a.innerHTML=`<h5>✦ ${r.h}</h5><table><tr>${r.cols.map(c=>`<th>${c}</th>`).join('')}</tr>${r.rows.map((row,i)=>`<tr>${row.map((c,j)=>`<td style="animation-delay:${i*.12}s" class="${j===3?r.cls:''}">${c}</td>`).join('')}</tr>`).join('')}</table><div class="tot"><span>${r.tot[0]}</span><span class="${r.cls}">${r.tot[1]}</span></div>`;
+}
+$$('.sug').forEach(s=>s.onclick=()=>ask(s.textContent));
+$('#askF').onsubmit=e=>{e.preventDefault();const q=$('#askI').value.trim();if(q)ask(q)};
+
+/* ---------- ECONOMIA ---------- */
+const brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
+function calc(){
+  const V=+$('#rV').value,M=+$('#rM').value,P=+$('#rP').value,T=+$('#rT').value;
+  $('#vV').textContent=V;$('#vM').textContent=M;$('#vP').textContent=P;$('#vT').textContent=brl(T);
+  const horas=M*P/60;const vendas=Math.round(horas/5); // ~5h de prospecção por venda
+  $('#oH').textContent=Math.round(horas)+' h';$('#oV').textContent='+ '+vendas;$('#oR').textContent=brl(vendas*T);
+  $('#eco').textContent='R$ 400';
+}
+$$('input[type=range]').forEach(r=>r.addEventListener('input',calc));calc();
+</script>
+</body>
+</html>
