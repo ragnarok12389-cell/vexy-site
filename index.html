@@ -279,6 +279,10 @@ input[type=range]::-webkit-slider-thumb{box-shadow:none}
 .step.run .ic{animation:none}
 .toast{box-shadow:none}
 .wa-body{background:#0b141a}
+.vsl{position:relative;max-width:380px;margin:0 auto;width:100%;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#07090f;aspect-ratio:9/16}
+.vsl video{width:100%;height:100%;display:block;object-fit:cover}
+.vsl-som{position:absolute;right:12px;top:12px;background:rgba(7,9,15,.8);border:1px solid #2a3142;color:#eceef3;font-size:13px;font-weight:600;padding:8px 12px;border-radius:8px}
+@media(max-width:600px){.vsl{max-width:340px}}
 @media(max-width:600px){h1{font-size:31px}.hero .ctas{flex-direction:column}.hero .ctas .btn{width:100%}.hero-stats span{font-size:11px;line-height:1.35;display:block;margin-top:4px}.hero-stats b{font-size:19px}.hero-stats>div{padding:14px 10px 0 0}.hero-stats>div+div{padding-left:10px}.final .tag{font-size:21px}}
 </style>
 </head>
@@ -316,6 +320,21 @@ input[type=range]::-webkit-slider-thumb{box-shadow:none}
       </div>
     </div>
 
+    <div class="vsl reveal">
+      <video id="vsl" src="vsl.mp4" poster="vsl.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <button class="vsl-som" id="vslSom" aria-label="Ativar som">🔇 Ativar som</button>
+    </div>
+  </div>
+</header>
+
+<!-- PROBLEMA -->
+<section id="teste" style="padding-top:40px">
+  <div class="wrap split" style="align-items:center">
+    <div class="side-text">
+      <span class="eyebrow">Teste agora</span>
+      <h2>Feche uma venda <span class="g">de teste</span></h2>
+      <p>Clique em Fechar venda e veja o sistema fazer matrícula, contrato, assinatura, caixa e turma sozinho.</p>
+    </div>
     <div class="card demo reveal" id="demo">
       <div class="toast" id="toast">✓ Matrícula concluída em 8 segundos</div>
       <div class="cursor" id="cur"></div>
@@ -334,9 +353,7 @@ input[type=range]::-webkit-slider-thumb{box-shadow:none}
       <div class="timer"><span>Tempo do vendedor nesta venda</span><b id="tm">0,0 s</b></div>
     </div>
   </div>
-</header>
-
-<!-- PROBLEMA -->
+</section>
 <section id="problema">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -542,6 +559,7 @@ async function runSale(){
   b.disabled=false;b.textContent='Fechar outra venda';running=false;
 }
 $('#runBtn').onclick=runSale;
+$('#vslSom').onclick=()=>{const v=$('#vsl');v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}$('#vslSom').textContent=v.muted?'🔇 Ativar som':'🔊 Som ligado'};
 $('#heroRun').onclick=async()=>{
   const demo=$('#demo'),cur=$('#cur'),btn=$('#runBtn');
   demo.scrollIntoView({behavior:'smooth',block:'center'});
