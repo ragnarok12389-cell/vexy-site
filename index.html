@@ -322,7 +322,7 @@ input[type=range]::-webkit-slider-thumb{box-shadow:none}
     </div>
 
     <div class="vsl reveal">
-      <video id="vsl" src="vsl.mp4" poster="vsl.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <video id="vsl" src="vsl.mp4" poster="vsl.jpg" autoplay loop playsinline preload="metadata"></video>
       <button class="vsl-som" id="vslSom" aria-label="Ativar som">🔇 Ativar som</button>
     </div>
   </div>
@@ -560,7 +560,11 @@ async function runSale(){
   b.disabled=false;b.textContent='Fechar outra venda';running=false;
 }
 $('#runBtn').onclick=runSale;
-$('#vslSom').onclick=()=>{const v=$('#vsl');v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}$('#vslSom').textContent=v.muted?'🔇 Ativar som':'🔊 Som ligado'};
+(()=>{const v=$('#vsl'),b=$('#vslSom'),upd=()=>b.textContent=v.muted?'🔇 Ativar som':'🔊 Som ligado';
+ v.muted=false;v.play().then(upd).catch(()=>{v.muted=true;v.play();upd();
+  const on=e=>{if(!v.muted||e.target===b)return;v.muted=false;v.play().catch(()=>{});upd();['pointerdown','keydown','touchend'].forEach(e=>removeEventListener(e,on,true))};
+  ['pointerdown','keydown','touchend'].forEach(e=>addEventListener(e,on,true))});})();
+$('#vslSom').onclick=()=>{const v=$('#vsl');v.muted=!v.muted;if(!v.muted)v.play();$('#vslSom').textContent=v.muted?'🔇 Ativar som':'🔊 Som ligado'};
 $('#heroRun').onclick=async()=>{
   const demo=$('#demo'),cur=$('#cur'),btn=$('#runBtn');
   demo.scrollIntoView({behavior:'smooth',block:'center'});
