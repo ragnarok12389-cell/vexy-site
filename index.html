@@ -6,7 +6,7 @@
 <link rel="icon" href="logo.jpg">
 <title>Vexy Control · Menos burocracia. Mais matrículas.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#05070f;--bg2:#0a0f1e;--card:#0f1626;--card2:#131c30;--line:#1f2a42;
@@ -248,13 +248,12 @@ footer{border-top:1px solid var(--line);padding:28px 16px;color:var(--mu2);font-
 /* === refino editorial === */
 :root{--bg:#07090f;--card:#0d1119;--card2:#0d1119;--line:#1c2230;--tx:#eceef3;--mu:#8a92a3;--mu2:#5b6375;--blue:#5b8cff;--accent:#9db8ff}
 body::before{background:radial-gradient(70% 40% at 50% 0%,rgba(91,140,255,.07),transparent 70%)}
-h1,h2,.final h2,.final .tag,.clock .big,.res .big,.hero-stats b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
-h1{font-size:clamp(46px,5.6vw,72px);line-height:.98}
-h2{font-size:clamp(36px,4.6vw,58px);line-height:1.02}
-.g{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--accent);font-style:italic}
+body,h1,h2,.final h2,.final .tag,.clock .big,.res .big,.hero-stats b{font-family:Montserrat,system-ui,sans-serif}
+h1,h2{font-weight:700;letter-spacing:-.025em}
+h1{font-size:clamp(36px,4.6vw,58px);line-height:1.08}
+h2{font-size:clamp(28px,3.6vw,44px);line-height:1.12}
+.g{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--accent)}
 .eyebrow{font-size:11px;letter-spacing:.16em;color:var(--mu);font-weight:500;display:inline-flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:22px;height:1px;background:var(--mu2)}
-.sec-head .eyebrow::after{content:"";width:22px;height:1px;background:var(--mu2)}
 .card{background:var(--card);border-radius:14px}
 .btn{border-radius:10px;font-weight:600;letter-spacing:-.005em;padding:13px 22px}
 .btn-blue,.btn-green{background:#eceef3;color:#0a0d14;box-shadow:none}
@@ -263,15 +262,15 @@ h2{font-size:clamp(36px,4.6vw,58px);line-height:1.02}
 .hero-stats{gap:0;margin-top:52px;border-top:1px solid var(--line)}
 .hero-stats>div{flex:1;padding:18px 18px 0 0}
 .hero-stats>div+div{padding-left:18px;border-left:1px solid var(--line)}
-.hero-stats b{font-size:34px;line-height:1.1}
+.hero-stats b{font-size:26px;line-height:1.2;font-weight:700}
 .hero-stats b.g{font-style:normal;color:var(--tx)}
 .step.done .ic,.step.run .ic{box-shadow:none}
 .ic{border-radius:10px}
 .final .shield{filter:none}
 .final h2{letter-spacing:.02em}
-.final .tag{font-size:32px;line-height:1.15}
-.res .big,.clock .big{font-weight:400}
-@media(max-width:600px){h1{font-size:46px}.hero .ctas{flex-direction:column}.hero .ctas .btn{width:100%}.hero-stats span{font-size:11px;line-height:1.35;display:block;margin-top:4px}.hero-stats b{font-size:24px}.hero-stats>div{padding:14px 10px 0 0}.hero-stats>div+div{padding-left:10px}.final .tag{font-size:26px}}
+.final .tag{font-size:26px;line-height:1.25;font-weight:600}
+.res .big,.clock .big{font-weight:700}
+@media(max-width:600px){h1{font-size:31px}.hero .ctas{flex-direction:column}.hero .ctas .btn{width:100%}.hero-stats span{font-size:11px;line-height:1.35;display:block;margin-top:4px}.hero-stats b{font-size:19px}.hero-stats>div{padding:14px 10px 0 0}.hero-stats>div+div{padding-left:10px}.final .tag{font-size:21px}}
 </style>
 </head>
 <body>
